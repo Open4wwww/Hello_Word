@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RTSP Stream</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmpeg/0.2/jsmpeg.min.js"></script>
+</head>
+<body>
+  <canvas id="videoCanvas"></canvas>
+  <script>
+    const ws = new WebSocket("ws://localhost:3000");
+    const canvas = document.getElementById("videoCanvas");
+    new JSMpeg.Player(ws, { canvas: canvas });
+  </script>
+</body>
+</html>
